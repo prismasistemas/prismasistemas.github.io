@@ -1,467 +1,265 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#030b18" />
-<link rel="icon" href="data:," />
-<title>Prisma Sistemas — tecnologia simples para o trabalho de todo dia</title>
-<meta name="description" content="PrismaDesk, Prisma PDF, Prisma ZIP, Prisma Etiqueta, Meu Dinheiro, Prisma Tradutor, Prisma Saúde, Prisma QR e Prisma Recibo. Software simples, bonito e feito para ajudar de verdade." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prisma Sistemas — Software simples</title>
+<meta name="description" content="Aplicativos simples da Prisma Sistemas: Prisma PDF, Meu Dinheiro, Prisma Tradutor e Prisma Saúde.">
 <style>
-  :root{
-    --navy:#020914; --navy-2:#071a33; --blue:#2b8cff; --blue-soft:rgba(43,140,255,.14);
-    --sky:#65c8ff; --ink:#f4f9ff; --muted:#aebfd6; --line:rgba(126,192,255,.18);
-    --bg:#030b18; --card:#071426; --green:#43e0a4; --green-bg:rgba(67,224,164,.12);
-    --amber:#ffc65c; --amber-bg:rgba(255,198,92,.13); --radius:20px;
-    --shadow:0 24px 60px rgba(0,0,0,.42);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:
-    radial-gradient(900px 520px at 85% -5%,rgba(31,111,214,.30),transparent 62%),
-    radial-gradient(720px 520px at -12% 34%,rgba(0,194,255,.10),transparent 62%),
-    linear-gradient(180deg,#04101f 0%,#030b18 42%,#020813 100%);
-    -webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;background:
-    linear-gradient(rgba(101,200,255,.055) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(101,200,255,.055) 1px,transparent 1px);
-    background-size:64px 64px;
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%);
-            mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%)}
-  main,footer{position:relative;z-index:1}
-  ::selection{background:rgba(43,140,255,.45);color:#fff}
-  a:focus-visible,button:focus-visible{outline:3px solid rgba(101,200,255,.8);outline-offset:3px;border-radius:10px}
-  img{max-width:100%;display:block}
-  a{color:inherit}
-  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-  section{scroll-margin-top:92px}
+:root{
+  --fundo:#0B1424; --fundo2:#0E1B31; --card:#12233D; --card2:#152A49;
+  --borda:#22395E; --texto:#EDF2F9; --suave:#A9BCD4; --fraco:#7E93B1;
+  --azul:#4C8DDE; --petroleo:#2AA5BC; --verde:#35C48D; --laranja:#E8A13D; --roxo:#9B7EDE; --rosa:#E26D8D;
+  --largura:1840px;
+  --respiro:clamp(20px,3.5vw,72px);
+  --secao:clamp(56px,7vw,112px);
+  --raio:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--largura),100% - var(--respiro)*2);margin-inline:auto}
 
-  /* ---------- topo ---------- */
-  .topbar{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(3,11,24,.80);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(101,200,255,.20);box-shadow:0 14px 40px rgba(0,0,0,.28)}
-  .topbar-in{display:flex;align-items:center;gap:28px;height:68px}
-  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em;min-height:44px;color:#fff}
-  .brand svg{width:34px;height:34px;flex:none}
-  .brand small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--sky);text-transform:uppercase}
-  nav.main{margin-left:auto;display:flex;gap:6px}
-  nav.main a{text-decoration:none;font-weight:600;font-size:15px;color:#b9cbe2;padding:11px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
-  nav.main a:hover{color:#fff;background:rgba(43,140,255,.15);box-shadow:inset 0 0 0 1px rgba(101,200,255,.20)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;font-size:15.5px;border-radius:13px;padding:13px 22px;min-height:48px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease,filter .15s ease}
-  .btn:active{transform:scale(.98)}
-  .btn-blue{background:linear-gradient(135deg,#1667c7,#0b84d8);color:#fff;box-shadow:0 12px 30px rgba(0,140,255,.30),inset 0 1px 0 rgba(255,255,255,.28)}
-  .btn-blue:hover{filter:brightness(1.10);box-shadow:0 14px 36px rgba(0,140,255,.40),inset 0 1px 0 rgba(255,255,255,.32)}
-  .btn-ghost{background:rgba(255,255,255,.045);color:#eaf5ff;border-color:rgba(155,211,255,.34);backdrop-filter:blur(10px)}
-  .btn-ghost:hover{background:rgba(43,140,255,.16);border-color:rgba(101,200,255,.62)}
-  .btn-light{background:#eaf5ff;color:#04101f}
-  .btn-outline{background:rgba(255,255,255,.045);color:#eaf5ff;border-color:rgba(126,192,255,.30)}
-  .btn-outline:hover{border-color:rgba(101,200,255,.68);color:#fff;background:rgba(43,140,255,.15)}
-  .btn svg{width:18px;height:18px;flex:none}
-  .menu-btn{display:none;margin-left:auto;background:rgba(255,255,255,.055);border:1px solid rgba(126,192,255,.30);border-radius:11px;width:46px;height:46px;cursor:pointer;align-items:center;justify-content:center}
-  .menu-btn svg{width:22px;height:22px}
+/* topo */
+.topo{position:sticky;top:0;z-index:10;background:rgba(11,20,36,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--borda)}
+.topo .wrap{display:flex;align-items:center;gap:clamp(16px,3vw,40px);min-height:68px}
+.marca{display:flex;align-items:center;gap:12px;margin-right:auto}
+.marca svg{flex:none}
+.marca b{font-size:17px;font-weight:700;letter-spacing:-.01em;display:block;line-height:1.15}
+.marca small{font-size:10px;font-weight:600;letter-spacing:.18em;color:var(--petroleo)}
+nav{display:flex;gap:clamp(14px,2.4vw,34px);font-size:14px;font-weight:500;color:var(--suave)}
+nav a:hover{color:var(--texto)}
+.botao{display:inline-flex;align-items:center;gap:8px;background:var(--azul);color:#fff;font-weight:600;font-size:14px;padding:11px 20px;border-radius:12px;border:1px solid transparent;white-space:nowrap}
+.botao:hover{background:#3D7CCB}
+.botao.claro{background:transparent;border-color:var(--borda);color:var(--texto)}
+.botao.claro:hover{border-color:var(--azul)}
 
-  /* ---------- hero ---------- */
-  .hero{color:#fff;padding:158px 0 96px;position:relative;overflow:hidden;border-bottom:1px solid rgba(101,200,255,.16);background:
-    radial-gradient(820px 520px at 82% 8%,rgba(0,166,255,.24),transparent 62%),
-    radial-gradient(620px 460px at 8% 12%,rgba(43,140,255,.18),transparent 64%),
-    linear-gradient(180deg,rgba(4,16,31,.72),rgba(2,9,20,.88))}
-  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
-    radial-gradient(circle,rgba(126,240,212,.42) 1.4px,transparent 1.7px),
-    linear-gradient(rgba(101,200,255,.10) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(101,200,255,.10) 1px,transparent 1px);
-    background-size:168px 168px,56px 56px,56px 56px;
-    background-position:28px 42px,0 0,0 0;
-    -webkit-mask-image:radial-gradient(ellipse 92% 82% at 70% 18%,#000 26%,transparent 80%);
-            mask-image:radial-gradient(ellipse 92% 82% at 70% 18%,#000 26%,transparent 80%)}
-  .hero::after{content:"";position:absolute;width:760px;height:760px;border-radius:50%;right:-230px;top:-340px;pointer-events:none;background:radial-gradient(circle,rgba(0,166,255,.34),rgba(31,111,214,.14) 42%,transparent 68%)}
-  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr 1.18fr;gap:56px;align-items:center}
-  .chip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#bfe6ff;background:rgba(0,166,255,.10);border:1px solid rgba(101,200,255,.38);padding:8px 14px;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 0 24px rgba(0,166,255,.12)}
-  .chip i{width:8px;height:8px;border-radius:50%;background:#3ddc97;flex:none;box-shadow:0 0 12px rgba(61,220,151,.95)}
-  h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:900;margin:24px 0 20px;text-shadow:0 18px 50px rgba(0,0,0,.35)}
-  h1 .hl{background:linear-gradient(92deg,#65c8ff 0%,#2b8cff 48%,#7ef0d4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:19px;line-height:1.62;color:#c2d5ec;margin:0 0 32px;max-width:34em}
-  .hero p.lead strong{color:#fff}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
-  .hero-stats{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:46px;padding-top:28px;border-top:1px solid rgba(126,192,255,.20)}
-  .hero-stats b{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;color:#fff}
-  .hero-stats span{font-size:13.5px;color:#93a9c4;font-weight:500}
-  .shot{position:relative;isolation:isolate}
-  .shot::before{content:"";position:absolute;inset:7% -3% 2%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,166,255,.34),rgba(31,111,214,.12) 48%,transparent 72%);filter:blur(34px)}
-  .browser{position:relative;background:#071426;border-radius:20px;box-shadow:0 38px 90px rgba(0,0,0,.58),0 0 0 1px rgba(101,200,255,.10),0 0 54px rgba(0,140,255,.20);overflow:hidden;border:1px solid rgba(126,192,255,.36)}
-  .browser-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:linear-gradient(180deg,#0b213f,#071426);border-bottom:1px solid rgba(126,192,255,.20)}
-  .browser-bar i{width:11px;height:11px;border-radius:50%}
-  .browser-bar .url{margin-left:10px;background:rgba(255,255,255,.06);border:1px solid rgba(126,192,255,.22);border-radius:8px;font-size:12.5px;color:#bcd9fa;padding:5px 12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .shot-tag{position:absolute;z-index:2;left:-14px;bottom:74px;background:rgba(7,24,45,.92);color:#fff;border:1px solid rgba(101,200,255,.34);border-radius:14px;box-shadow:0 22px 50px rgba(0,0,0,.46),0 0 30px rgba(0,140,255,.16);backdrop-filter:blur(14px);padding:13px 17px;max-width:250px}
-  .shot-tag b{display:block;font-size:14.5px}
-  .shot-tag span{font-size:13px;color:#aebfd6;line-height:1.45;display:block;margin-top:2px}
-  .pay-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .pay{display:inline-flex;align-items:center;gap:8px;background:rgba(7,24,45,.74);border:1px solid rgba(126,192,255,.26);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:700;color:#e8f4ff;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
-  .pay svg{width:17px;height:17px}
+/* abertura */
+.abertura{background:radial-gradient(900px 480px at 82% -10%,rgba(42,165,188,.22),transparent 60%),radial-gradient(800px 460px at 8% 0%,rgba(76,141,222,.20),transparent 60%),linear-gradient(180deg,var(--fundo2),var(--fundo));border-bottom:1px solid var(--borda)}
+.abertura .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,80px);align-items:center;padding-block:var(--secao)}
+.selo{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--suave);border:1px solid var(--borda);border-radius:999px;padding:7px 14px;margin-bottom:26px}
+.selo i{width:7px;height:7px;border-radius:50%;background:var(--verde)}
+h1{font-size:clamp(38px,4.6vw,68px);line-height:1.06;font-weight:800;letter-spacing:-.025em}
+h1 .azul{color:var(--azul)} h1 .petroleo{color:var(--petroleo)}
+.abertura p{color:var(--suave);font-size:clamp(15px,1.25vw,18px);max-width:34em;margin-top:22px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.numeros{display:flex;gap:clamp(28px,4vw,56px);margin-top:44px;padding-top:28px;border-top:1px solid var(--borda)}
+.numeros b{font-size:clamp(20px,1.8vw,26px);font-weight:800;display:block}
+.numeros span{font-size:12.5px;color:var(--fraco)}
 
-  /* ---------- seções ---------- */
-  .section{padding:96px 0 8px}
-  .kicker{display:inline-flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
-  .kicker::before{content:"";width:30px;height:2px;border-radius:99px;background:linear-gradient(90deg,#00a6ff,#7ef0d4);box-shadow:0 0 14px rgba(0,166,255,.65)}
-  h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.025em;font-weight:900;margin:14px 0 14px;line-height:1.12;color:#fff}
-  .section-lead{font-size:17.5px;line-height:1.65;color:var(--muted);max-width:44em;margin:0 0 40px}
+/* painel de aplicativos da abertura */
+.painel{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--borda);border-radius:22px;padding:clamp(20px,2.4vw,32px);display:grid;gap:14px}
+.painel h2{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--fraco);text-transform:uppercase}
+.mini{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.03);border:1px solid var(--borda);border-radius:14px;padding:14px 16px}
+.mini .ic{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.05)}
+.mini b{font-size:15px;display:block;line-height:1.25}
+.mini span{font-size:12.5px;color:var(--fraco)}
+.mini em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:var(--suave);border:1px solid var(--borda);padding:4px 10px;border-radius:999px;white-space:nowrap}
 
-  .flagship{position:relative;background:linear-gradient(145deg,rgba(16,42,74,.94),rgba(5,17,34,.97));border:1px solid rgba(101,200,255,.26);border-radius:26px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.08),0 0 44px rgba(0,140,255,.10);overflow:hidden;display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:22px}
-  .flagship::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 300px at 88% 0%,rgba(0,166,255,.18),transparent 64%)}
-  .flagship-body{position:relative;z-index:1;padding:44px}
-  .flagship-media{position:relative;z-index:1;border-left:1px solid rgba(101,200,255,.18);padding:34px;display:flex;align-items:center;background:
-    linear-gradient(rgba(101,200,255,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(101,200,255,.07) 1px,transparent 1px),
-    radial-gradient(520px 380px at 70% 35%,rgba(0,166,255,.26),transparent 66%),
-    linear-gradient(150deg,#0a2450,#06162e);
-    background-size:44px 44px,44px 44px,auto,auto}
-  .flagship-media img{border-radius:14px;border:1px solid rgba(155,211,255,.30);box-shadow:0 24px 56px rgba(0,0,0,.50),0 0 38px rgba(0,140,255,.22)}
-  .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid transparent}
-  .badge-blue{background:var(--blue-soft);color:#8fd2ff;border-color:rgba(101,200,255,.30)}
-  .badge-amber{background:var(--amber-bg);color:var(--amber);border-color:rgba(255,198,92,.30)}
-  .badge-green{background:var(--green-bg);color:var(--green);border-color:rgba(67,224,164,.30)}
-  .prod-head{display:flex;align-items:center;gap:15px;margin:18px 0 6px}
-  .prod-ico{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:none;background:rgba(43,140,255,.12)!important;border:1px solid rgba(126,192,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 24px rgba(0,140,255,.12)}
-  .prod-ico svg{width:27px;height:27px;filter:brightness(1.45) saturate(1.15) drop-shadow(0 0 7px rgba(101,200,255,.28))}
-  h3{font-size:29px;font-weight:800;letter-spacing:-.02em;margin:0;color:#fff}
-  .version{font-size:13px;font-weight:700;color:#bcd9fa;background:rgba(255,255,255,.055);border:1px solid rgba(126,192,255,.24);padding:4px 10px;border-radius:999px;white-space:nowrap}
-  .prod-desc{font-size:16.5px;line-height:1.65;color:var(--muted);margin:10px 0 20px}
-  ul.feats{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:11px}
-  ul.feats li{display:flex;gap:11px;font-size:15.5px;line-height:1.5;font-weight:500;color:#d7e6f7}
-  ul.feats svg{width:20px;height:20px;flex:none;margin-top:1px;color:var(--sky);filter:drop-shadow(0 0 6px rgba(101,200,255,.45))}
-  .prod-actions{display:flex;flex-wrap:wrap;gap:11px;align-items:center}
-  .status-note{font-size:13.5px;color:#93a9c4;font-weight:600}
+/* seções */
+section{padding-block:var(--secao)}
+.cabeca{max-width:44em;margin-bottom:clamp(32px,4vw,52px)}
+.cabeca small{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--petroleo);text-transform:uppercase}
+.cabeca h2{font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-.02em;margin-top:10px}
+.cabeca p{color:var(--suave);margin-top:12px;font-size:16px}
 
-  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .card{background:linear-gradient(155deg,rgba(13,35,64,.92),rgba(5,17,34,.96));border:1px solid rgba(101,200,255,.20);border-radius:26px;padding:38px;box-shadow:0 18px 44px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.07);display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-  @media (hover:hover){.card:hover{transform:translateY(-4px);border-color:rgba(101,200,255,.42);box-shadow:0 26px 56px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.09),0 0 34px rgba(0,140,255,.14)}}
-  .card .prod-actions{margin-top:auto;padding-top:6px}
-  .card h3{font-size:25px}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,28px)}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:clamp(22px,2.2vw,32px);display:flex;flex-direction:column;gap:14px}
+.card .ic{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.05)}
+.card h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.card p{color:var(--suave);font-size:14.5px;flex:1}
+.card ul{list-style:none;display:grid;gap:8px;font-size:13.5px;color:var(--suave)}
+.card li{display:flex;gap:9px;align-items:flex-start}
+.card li svg{flex:none;margin-top:2px}
+.rodape-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:16px;border-top:1px solid var(--borda);font-size:12.5px;color:var(--fraco)}
+.rodape-card b{color:var(--suave);font-weight:700}
 
-  /* jeito prisma */
-  .way{margin-top:8px;border-top:1px solid var(--line)}
-  .way-row{display:grid;grid-template-columns:110px 1fr 1.4fr;gap:28px;align-items:baseline;padding:34px 6px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,transparent,rgba(43,140,255,.045),transparent)}
-  .way-num{font-size:44px;font-weight:900;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(101,200,255,.58);filter:drop-shadow(0 0 12px rgba(0,166,255,.22));line-height:1}
-  .way-row h3{font-size:23px}
-  .way-row p{margin:0;font-size:16px;line-height:1.65;color:var(--muted)}
+/* jeito prisma */
+.jeito{background:var(--fundo2);border-block:1px solid var(--borda)}
+.jeito .grade{grid-template-columns:repeat(3,1fr)}
+.jeito .card{background:transparent}
 
-  /* contato */
-  .contact{margin:96px 0 0;color:#fff;position:relative;overflow:hidden;border-top:1px solid rgba(101,200,255,.18);background:
-    radial-gradient(760px 460px at 12% 0%,rgba(0,166,255,.20),transparent 62%),
-    radial-gradient(620px 420px at 92% 100%,rgba(43,140,255,.16),transparent 64%),
-    linear-gradient(180deg,rgba(5,20,40,.88),rgba(2,9,20,.96))}
-  .contact::before{content:"";position:absolute;inset:0;background:
-    linear-gradient(rgba(101,200,255,.09) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(101,200,255,.09) 1px,transparent 1px);
-    background-size:56px 56px;
-    -webkit-mask-image:radial-gradient(ellipse 80% 100% at 15% 0%,#000 20%,transparent 75%);
-            mask-image:radial-gradient(ellipse 80% 100% at 15% 0%,#000 20%,transparent 75%)}
-  .contact-in{position:relative;padding:78px 0;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
-  .contact h2{margin-top:0}
-  .contact p{font-size:17px;line-height:1.65;color:#c2d5ec;margin:0;max-width:36em}
-  .contact-box{background:rgba(7,24,45,.74);border:1px solid rgba(101,200,255,.28);border-radius:22px;padding:28px;box-shadow:0 26px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08),0 0 38px rgba(0,140,255,.12);backdrop-filter:blur(16px)}
-  .contact-box label{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
-  .mail-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-  .mail-addr{flex:1 1 200px;background:rgba(2,9,20,.74);border:1px solid rgba(126,192,255,.26);border-radius:12px;padding:14px 16px;font-size:15px;font-weight:700;color:#fff;word-break:break-all;display:flex;align-items:center;min-height:50px}
-  .contact-box .btn{width:100%;margin-top:12px}
-  .copy-ok{font-size:13.5px;color:#3ddc97;font-weight:700;margin-top:10px;min-height:18px}
+/* contato */
+.contato .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center}
+.contato h2{font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-.02em}
+.contato p{color:var(--suave);margin-top:14px;max-width:36em}
+.contato .painel{font-size:15px;color:var(--suave)}
+.contato .painel b{color:var(--texto)}
 
-  footer{background:#020813;color:#93a9c4;border-top:1px solid rgba(101,200,255,.14)}
-  .foot-in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:14px}
-  .foot-in .brand{color:#fff;font-size:16px}
-  .foot-in nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px}
-  .foot-in nav a{text-decoration:none;font-weight:600;padding:10px 12px;min-height:40px;display:inline-flex;align-items:center;border-radius:9px}
-  .foot-in nav a:hover{color:#fff}
+footer{border-top:1px solid var(--borda);padding-block:34px;color:var(--fraco);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center}
+footer .marca b{font-size:15px}
+footer span{margin-left:auto}
 
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .btn,.card{transition:none}
-    .card:hover{transform:none}
-  }
-
-  @media (max-width:960px){
-    .hero-grid{grid-template-columns:1fr;gap:44px}
-    .flagship{grid-template-columns:1fr}
-    .flagship-media{order:-1;padding:22px;border-left:0;border-bottom:1px solid rgba(101,200,255,.18)}
-    .contact-in{grid-template-columns:1fr}
-    .way-row{grid-template-columns:64px 1fr}
-    .way-row p{grid-column:2}
-  }
-  @media (max-width:720px){
-    nav.main{position:absolute;top:68px;left:0;right:0;background:rgba(3,11,24,.97);border-bottom:1px solid rgba(101,200,255,.22);flex-direction:column;padding:10px 16px 16px;gap:2px;display:none;box-shadow:0 28px 54px rgba(0,0,0,.46)}
-    nav.main.open{display:flex}
-    nav.main a{padding:13px 14px;font-size:16px}
-    .topbar .btn{display:none}
-    .menu-btn{display:inline-flex}
-    .hero{padding:122px 0 68px}
-    .hero p.lead{font-size:17.5px}
-    .section{padding-top:68px}
-    .prod-head{flex-wrap:wrap}
-    .prod-head .version{margin-left:67px}
-    .duo{grid-template-columns:1fr}
-    .flagship-body,.card{padding:28px 24px}
-    .shot-tag{position:static;max-width:none;margin-top:14px}
-    .hero-stats{gap:16px 30px}
-    .contact-in{padding:58px 0}
-  }
+@media(max-width:1100px){
+  .grade{grid-template-columns:repeat(2,1fr)}
+  .jeito .grade{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:860px){
+  nav{display:none}
+  .abertura .wrap,.contato .wrap{grid-template-columns:1fr}
+  .jeito .grade{grid-template-columns:1fr}
+  .numeros{flex-wrap:wrap}
+}
+@media(max-width:560px){
+  .grade{grid-template-columns:1fr}
+  .topo .botao{display:none}
+  .acoes .botao{flex:1;justify-content:center}
+  footer span{margin-left:0}
+}
 </style>
-
-<style id="prisma-whatsapp-contato">
-.btn-whatsapp{background:#22c55e!important;color:#052e16!important;border-color:#22c55e!important;font-weight:850!important}
-.btn-whatsapp:hover{background:#16a34a!important;color:#fff!important}
-.whatsapp-float{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:0 18px;border-radius:999px;background:#22c55e;color:#052e16;font-weight:900;box-shadow:0 16px 38px rgba(0,0,0,.38);text-decoration:none}
-.whatsapp-float:hover{background:#16a34a;color:#fff}
-.whatsapp-float svg{width:24px;height:24px;fill:currentColor}
-@media(max-width:640px){.whatsapp-float{right:12px;bottom:12px;min-height:52px;padding:0 15px}}
-</style></head>
+</head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#topo" aria-label="Prisma Sistemas — início">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 40H4Z" fill="#2b8cff"/><path d="M24 4 44 40H24Z" fill="#123f73"/><path d="M24 17 34.5 40h-21Z" fill="#65c8ff"/></svg>
-      <span>Prisma Sistemas<small>Software simples</small></span>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Prisma Sistemas">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4C8DDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 20H3Z"/><path d="M12 3v17" stroke="#2AA5BC"/></svg>
+      <span><b>Prisma Sistemas</b><small>SOFTWARE SIMPLES</small></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#eaf4ff" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <nav class="main" id="mainNav" aria-label="Navegação principal">
-      <a href="#sistemas">Sistemas</a>
-      <a href="#gratuitos">Desktop</a>
+    <nav>
+      <a href="#aplicativos">Aplicativos</a>
+      <a href="#desktop">Desktop</a>
       <a href="#celular">Celular</a>
       <a href="#jeito">Jeito Prisma</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="btn btn-whatsapp" href="https://wa.me/5562992509324?text=Ol%C3%A1%21%20Quero%20conhecer%20os%20sistemas%20da%20Prisma%20Sistemas." target="_blank" rel="noopener">WhatsApp</a>
+    <a class="botao" href="#aplicativos">Conhecer</a>
   </div>
 </header>
 
-<main id="topo">
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="wrap hero-grid">
+<main id="inicio">
+  <div class="abertura">
+    <div class="wrap">
       <div>
-        <span class="chip"><i></i> Modelo escuro · tecnológico</span>
-        <h1>Tecnologia simples para o <span class="hl">trabalho de todo dia.</span></h1>
-        <p class="lead">Sistemas simples para o computador e para o celular — como o <strong>PrismaDesk</strong>, os utilitários de PDF, ZIP e etiqueta e os apps da família Prisma: programas diretos, sem complicação e sem custo para começar.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-blue" href="#sistemas">Conhecer os sistemas
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="#gratuitos">Programas Desktop</a>
+        <span class="selo"><i></i>APLICATIVOS PARA O DIA A DIA</span>
+        <h1>Tecnologia simples para o <span class="azul">trabalho</span> de <span class="petroleo">todo dia.</span></h1>
+        <p>Quatro aplicativos diretos, sem complicação: um para PDF no computador e três para o celular. Feitos para abrir, usar e resolver.</p>
+        <div class="acoes">
+          <a class="botao" href="#aplicativos">Conhecer os aplicativos
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="botao claro" href="#jeito">Jeito Prisma</a>
         </div>
-        <div class="hero-stats">
-          <div><b>9 sistemas</b><span>na família Prisma</span></div>
-          <div><b>2 gratuitos</b><span>PDF e ZIP, código aberto</span></div>
+        <div class="numeros">
+          <div><b>4 aplicativos</b><span>na família Prisma</span></div>
           <div><b>PC + celular</b><span>um padrão só, em tudo</span></div>
+          <div><b>Simples</b><span>sem custo para começar</span></div>
         </div>
       </div>
-      
+      <div class="painel" aria-label="Aplicativos Prisma">
+        <h2>Aplicativos</h2>
+        <div class="mini"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E26D8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg></span><span><b>Prisma PDF</b><span>Computador</span></span><em>v1.0</em></div>
+        <div class="mini"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span><b>Meu Dinheiro</b><span>Celular</span></span><em>v1.0</em></div>
+        <div class="mini"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4C8DDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></span><span><b>Prisma Tradutor</b><span>Celular</span></span><em>v1.2</em></div>
+        <div class="mini"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2AA5BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></span><span><b>Prisma Saúde</b><span>Celular</span></span><em>v1.1</em></div>
+      </div>
     </div>
   </div>
 
-  <!-- SISTEMAS PARA EMPRESAS -->
-  <section class="section" id="sistemas">
+  <section id="aplicativos">
     <div class="wrap">
-      <span class="kicker">Para empresas</span>
-      <h2>Sistemas que organizam a casa</h2>
-      <p class="section-lead">Cada programa com uma missão clara: resolver o dia a dia sem poluir a tela. Os sistemas para empresas estão em teste final antes de irem para o servidor.</p>
-
-      
-
-      <article class="card reveal">
-        <div>
-          <span class="badge badge-blue">Atendimento</span>
-          <span class="badge badge-amber">Em teste</span>
-          <div class="prod-head">
-            <span class="prod-ico" style="background:#e7f0fe"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fd0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4Z"/></svg></span>
-            <h3>PrismaDesk</h3><span class="version">v11.35</span>
-          </div>
-          <p class="prod-desc">Chamados e tarefas da empresa inteira, fáceis para qualquer pessoa usar: para atender, em atendimento, pausado e concluídos — sem treinamento longo.</p>
-          <ul class="feats">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Filas por departamento e loja, com catálogos rápidos</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Soluções, projetos, relatórios e automação</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Assistente e administração no mesmo padrão visual</li>
+      <div class="cabeca">
+        <small>Aplicativos</small>
+        <h2>Quatro aplicativos, um padrão só.</h2>
+        <p>Cada um resolve uma coisa bem feita, com a mesma cara, os mesmos ícones e o mesmo cuidado em qualquer tela.</p>
+      </div>
+      <div class="grade">
+        <article class="card" id="desktop">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E26D8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 15h6M9 18h4"/></svg></span>
+          <h3>Prisma PDF</h3>
+          <p>Para cuidar dos seus PDFs no computador sem programa pesado e sem complicação.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Leve, roda em computador fraco</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Gratuito, código aberto</li>
           </ul>
-        </div>
-        <div class="prod-actions">
-          <a class="btn btn-outline" href="mailto:prismasistemasoficial@gmail.com?subject=Quero%20conhecer%20o%20PrismaDesk">Quero conhecer</a>
-          <span class="status-note">Em teste · antes do servidor</span>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- GRATUITOS -->
-  <section class="section" id="gratuitos">
-    <div class="wrap">
-      <span class="kicker">Desktop</span>
-      <h2>Programas para computador</h2>
-      <p class="section-lead">Prisma PDF e Prisma ZIP são totalmente gratuitos, com código aberto em licença MIT. Prisma Etiqueta monta folhas de etiquetas para imprimir no computador.</p>
-      <div class="duo">
-        <article class="card reveal">
-          <div>
-            <span class="badge badge-green">Grátis · Open source MIT</span>
-            <div class="prod-head">
-              <span class="prod-ico" style="background:#fdecec"><svg viewBox="0 0 24 24" fill="none" stroke="#d64545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L19 7.5v14H6Z"/><path d="M14 2.5v5h5"/><path d="M9 17.5v-5h2.2a1.9 1.9 0 0 1 0 3.8H9"/></svg></span>
-              <h3>Prisma PDF</h3><span class="version">v12.19</span>
-            </div>
-            <p class="prod-desc">Impressora virtual e ferramentas de PDF num programa só, leve até em máquina fraca.</p>
-            <ul class="feats">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Imprimir para PDF com telinha simples de salvar</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Mesclar, dividir, organizar, otimizar e proteger</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Modo Normal com o essencial e Avançado com tudo</li>
-            </ul>
-          </div>
-          <div class="prod-actions">
-            <a class="btn btn-blue" href="https://github.com/prismasistemas/prisma-pdf/releases/download/v12.19/PrismaPDF-Instalador-v12.19.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7 10.5l5 5 5-5M4.5 20.5h15"/></svg>
-              Baixar para Windows</a>
-          </div>
+          <div class="rodape-card"><b>Desktop</b><span>v1.0</span></div>
         </article>
-
-        <article class="card reveal">
-          <div>
-            <span class="badge badge-green">Grátis · Open source MIT</span>
-            <div class="prod-head">
-              <span class="prod-ico" style="background:#fdf0d8"><svg viewBox="0 0 24 24" fill="none" stroke="#b97a0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h14v17H5Z"/><path d="M12 3.5v3M12 8.5v2.5M12 13v2.5"/><rect x="10" y="16.5" width="4" height="3.4" rx="1"/></svg></span>
-              <h3>Prisma ZIP</h3><span class="version">v3.6</span>
-            </div>
-            <p class="prod-desc">Compactador e extrator no padrão que todo mundo conhece, integrado ao Windows.</p>
-            <ul class="feats">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>ZIP, RAR, 7Z e outros formatos</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>“Extrair aqui” pelo botão direito do mouse</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Senha, dividir em partes e testar integridade</li>
-            </ul>
-          </div>
-          <div class="prod-actions">
-            <a class="btn btn-blue" href="https://github.com/prismasistemas/prisma-zip/releases/download/v3.6/PrismaZIP-Instalador-v3.6.exe">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7 10.5l5 5 5-5M4.5 20.5h15"/></svg>
-              Baixar para Windows</a>
-          </div>
+        <article class="card" id="celular">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <h3>Meu Dinheiro</h3>
+          <p>Controle do seu dinheiro no celular, direto ao ponto: entra, sai e sobra.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Backup no seu Drive</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PIN e biometria</li>
+          </ul>
+          <div class="rodape-card"><b>Celular</b><span>v1.0</span></div>
         </article>
-        <article class="card reveal"><div><span class="badge badge-blue">Desktop</span><div class="prod-head"><span class="prod-ico" style="background:#fff1d6"><svg viewBox="0 0 24 24" fill="none" stroke="#b97a0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h6l10 10-8 8L3 13Z"/><circle cx="8" cy="10" r="1.6"/></svg></span><h3>Prisma Etiqueta</h3><span class="version">v1.0</span></div><p class="prod-desc">Monte uma folha A4 de etiquetas de produto e imprima direto do computador.</p><ul class="feats"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Folha A4 de etiquetas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Nome e preço do produto</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Pronto para imprimir</li></ul></div><div class="prod-actions"><a class="btn btn-blue" href="https://github.com/prismasistemas/prisma-etiqueta/releases/download/v1.0/PrismaEtiqueta-v1.0.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7 10.5l5 5 5-5M4.5 20.5h15"/></svg>Baixar para computador</a></div></article>
+        <article class="card">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4C8DDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></span>
+          <h3>Prisma Tradutor</h3>
+          <p>Tradução por voz, texto e foto para conversar sem travar, em vários idiomas.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Conversa dividida na tela</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Frases que funcionam offline</li>
+          </ul>
+          <div class="rodape-card"><b>Celular</b><span>v1.2</span></div>
+        </article>
+        <article class="card">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2AA5BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-3 3 6 1.5-3h4"/></svg></span>
+          <h3>Prisma Saúde</h3>
+          <p>Seus cuidados de saúde organizados no celular, simples de acompanhar.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Registro rápido do dia a dia</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tema claro e escuro</li>
+          </ul>
+          <div class="rodape-card"><b>Celular</b><span>v1.1</span></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- CELULAR -->
-  <section class="section" id="celular">
+  <section class="jeito" id="jeito">
     <div class="wrap">
-      <span class="kicker">No celular</span>
-      <h2>Aplicativos Android da família</h2>
-      <p class="section-lead">Botões grandes, nomes do dia a dia e o mesmo padrão visual dos sistemas de computador.</p>
-      <div class="duo">
-        <article class="card reveal">
-          <div>
-            <span class="badge badge-blue">Android</span>
-            <div class="prod-head">
-              <span class="prod-ico" style="background:#e3f4ec"><svg viewBox="0 0 24 24" fill="none" stroke="#12805c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5Z"/><path d="M15.5 12h.01" stroke-width="3"/></svg></span>
-              <h3>Meu Dinheiro</h3><span class="version">v7.5</span>
-            </div>
-            <p class="prod-desc">Suas finanças pessoais simples para quem não entende de aplicativo, completas para quem quer se organizar de verdade.</p>
-            <ul class="feats">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Entradas e saídas em dois toques, cartões e metas</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Backup no seu Google Drive e entrada com PIN ou digital</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Resumo do mês e gráfico de evolução</li>
-            </ul>
-          </div>
-          <div class="prod-actions">
-            <a class="btn btn-blue" href="https://github.com/prismasistemas/meu-dinheiro/releases/download/v7.5/MeuDinheiro-v7.5.apk">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7 10.5l5 5 5-5M4.5 20.5h15"/></svg>
-              Baixar para Android</a>
-          </div>
+      <div class="cabeca">
+        <small>Jeito Prisma</small>
+        <h2>Simples de verdade.</h2>
+        <p>Sem tela cheia de botão, sem texto difícil e sem cansar a vista. Se não ajuda, não entra.</p>
+      </div>
+      <div class="grade">
+        <article class="card">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2AA5BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+          <h3>Rápido de aprender</h3>
+          <p>Quem nunca usou entende na primeira abertura. Pouco na tela, o importante na frente.</p>
         </article>
-
-        <article class="card reveal"><div><span class="badge badge-blue">Android</span><div class="prod-head"><span class="prod-ico" style="background:#e3efff"><svg viewBox="0 0 24 24" fill="none" stroke="#1667c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20"/></svg></span><h3>Prisma Tradutor</h3><span class="version">v1.1</span></div><p class="prod-desc">Tradutor por voz e foto em 21 idiomas: fale ou fotografe e entenda na hora, direto no celular.</p><ul class="feats"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tradução por voz</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tradução por foto</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>21 idiomas</li></ul></div><div class="prod-actions"><a class="btn btn-blue" href="https://github.com/prismasistemas/prisma-tradutor/releases/tag/v1.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>Baixar para Android</a></div></article><article class="card reveal"><div><span class="badge badge-blue">Android</span><div class="prod-head"><span class="prod-ico" style="background:#ffe3e3"><svg viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.5 5.2 5.2 0 0 1 21.3 11C19 15.4 12 20 12 20Z"/><path d="M4 12h4l2-3 3 5 2-2h5"/></svg></span><h3>Prisma Saúde</h3><span class="version">v1.1</span></div><p class="prod-desc">Lembrete de remédios e consultas: organize os horários e não esqueça de cuidar da saúde, direto no celular.</p><ul class="feats"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Lembretes de remédios</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Lembretes de consultas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Horários organizados no celular</li></ul><div class="prod-actions"><a class="btn btn-blue" href="https://github.com/prismasistemas/prisma-saude/releases/tag/v1.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Baixar para Android</a></div></div></article><article class="card reveal"><div><span class="badge badge-blue">Celular</span><div class="prod-head"><span class="prod-ico" style="background:#e6f4ea"><svg viewBox="0 0 24 24" fill="none" stroke="#12805c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span><h3>Prisma QR</h3><span class="version">v1.0</span></div><p class="prod-desc">Gere QR Code Pix copia e cola, texto ou link direto no celular.</p><ul class="feats"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>QR Code Pix</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Texto e link</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Simples de usar no celular</li></ul></div><div class="prod-actions"><a class="btn btn-blue" href="https://github.com/prismasistemas/prisma-qr/releases/download/v1.0/PrismaQR-v1.0.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7 10.5l5 5 5-5M4.5 20.5h15"/></svg>Baixar para celular</a></div></article><article class="card reveal"><div><span class="badge badge-blue">Celular</span><div class="prod-head"><span class="prod-ico" style="background:#e3efff"><svg viewBox="0 0 24 24" fill="none" stroke="#1667c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h12v19l-2-1.5-2 1.5-2-1.5L10 21.5 8 20l-2 1.5Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><h3>Prisma Recibo</h3><span class="version">v1.0</span></div><p class="prod-desc">Monte recibo com valor por extenso e envie pelo WhatsApp ou imprima.</p><ul class="feats"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Valor por extenso</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Imprimir ou salvar em PDF</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Enviar texto pelo WhatsApp</li></ul></div><div class="prod-actions"><a class="btn btn-blue" href="https://github.com/prismasistemas/prisma-recibo/releases/download/v1.0/PrismaRecibo-v1.0.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7 10.5l5 5 5-5M4.5 20.5h15"/></svg>Baixar para celular</a></div></article></div></div></section><!-- JEITO PRISMA -->
-  <section class="section" id="jeito">
-    <div class="wrap">
-      <span class="kicker">Jeito Prisma</span>
-      <h2>Feito por etapas, pensando em quem usa</h2>
-      <p class="section-lead">Nada de tela cheia de botão. A gente constrói, testa com gente de verdade e só coloca o que ajuda.</p>
-      <div class="way">
-        <div class="way-row reveal">
-          <div class="way-num">01</div>
-          <h3>Fácil para leigo</h3>
-          <p>Pouco na tela, nomes do dia a dia e valores já preenchidos quando dá. O sistema guia a pessoa nas partes importantes — ela só faz o que já faz no trabalho, na ordem certa.</p>
-        </div>
-        <div class="way-row reveal">
-          <div class="way-num">02</div>
-          <h3>Leve e rápido</h3>
-          <p>Desempenho é requisito, não enfeite: os programas funcionam bem em máquina fraca, no celular e no computador, sem travar quem está atendendo.</p>
-        </div>
-        <div class="way-row reveal">
-          <div class="way-num">03</div>
-          <h3>Um padrão só</h3>
-          <p>Azul suave, fonte Inter e ícones coloridos por módulo em todos os programas da família. Quem aprende um, já sabe usar o outro.</p>
-        </div>
+        <article class="card">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4C8DDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="10" rx="2"/><rect x="16" y="11" width="5" height="9" rx="1.5"/><path d="M7 18h6"/></svg></span>
+          <h3>Computador e celular</h3>
+          <p>A mesma cara em qualquer tela, do celular pequeno ao monitor grande, sem sobrar vazio.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Sem pegadinha</h3>
+          <p>Aplicativo necessário, não só interessante. O que é gratuito continua gratuito.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- CONTATO -->
-  <section class="contact" id="contato">
-    <div class="wrap contact-in">
+  <section class="contato" id="contato">
+    <div class="wrap">
       <div>
-        <h2>Quer conhecer os sistemas Prisma?</h2>          <p>Conte pra gente o que você precisa no computador ou no celular. A gente mostra os sistemas funcionando e combina os próximos passos sem compromisso.</p>
+        <h2>Quer conhecer ou pedir ajuda?</h2>
+        <p>Fala com a Prisma Sistemas. A gente mostra o aplicativo funcionando e ajuda a começar, sem compromisso.</p>
+        <div class="acoes"><a class="botao" href="#aplicativos">Ver os aplicativos</a></div>
       </div>
-      <div class="contact-box">
-        <label for="mailAddr">E-mail da Prisma Sistemas</label>
-        <div class="mail-row">
-          <div class="mail-addr" id="mailAddr">prismasistemasoficial@gmail.com</div>
-        </div>
-        <a class="btn btn-blue" href="mailto:prismasistemasoficial@gmail.com?subject=Quero%20conhecer%20a%20Prisma%20Sistemas">Enviar e-mail</a>
-        <a class="btn btn-whatsapp" href="https://wa.me/5562992509324?text=Ol%C3%A1%21%20Quero%20conhecer%20os%20sistemas%20da%20Prisma%20Sistemas." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-        <button class="btn btn-ghost" id="copyBtn" type="button">Copiar e-mail</button>
-        <div class="copy-ok" id="copyOk" role="status" aria-live="polite"></div>
+      <div class="painel">
+        <p><b>Prisma Sistemas</b><br>Software simples para computador e celular.<br><br>Prisma PDF · Meu Dinheiro · Prisma Tradutor · Prisma Saúde</p>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot-in">
-    <a class="brand" href="#topo">
-      <svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><path d="M24 4 44 40H4Z" fill="#5ea8ef"/><path d="M24 4 44 40H24Z" fill="#1f6fd6"/><path d="M24 17 34.5 40h-21Z" fill="#bcd9fa"/></svg>
-      Prisma Sistemas
+  <div class="wrap">
+    <a class="marca" href="#inicio">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4C8DDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 20H3Z"/><path d="M12 3v17" stroke="#2AA5BC"/></svg>
+      <span><b>Prisma Sistemas</b></span>
     </a>
-    <span>Software simples, bonito e feito para ajudar de verdade.</span>
-    <nav aria-label="Rodapé">
-      <a href="#sistemas">Sistemas</a>
-      <a href="#gratuitos">Gratuitos</a>
-      <a href="#celular">Celular</a>
-      <a href="#contato">Contato</a>
-    </nav>
+    <span>Software simples · Prisma PDF, Meu Dinheiro, Prisma Tradutor e Prisma Saúde</span>
   </div>
 </footer>
 
-<script>
-  (function(){
-    var btn=document.getElementById('menuBtn'), nav=document.getElementById('mainNav');
-    btn.addEventListener('click',function(){
-      var open=nav.classList.toggle('open');
-      btn.setAttribute('aria-expanded',open?'true':'false');
-      btn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
-    });
-    nav.addEventListener('click',function(e){
-      if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
-    });
-
-    var copyBtn=document.getElementById('copyBtn'), ok=document.getElementById('copyOk');
-    copyBtn.addEventListener('click',function(){
-      var email='prismasistemasoficial@gmail.com';
-      function done(){ok.textContent='E-mail copiado. É só colar onde quiser.';}
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(email).then(done,function(){ok.textContent=email;});
-      }else{
-        var ta=document.createElement('textarea');
-        ta.value=email;document.body.appendChild(ta);ta.select();
-        try{document.execCommand('copy');done();}catch(e){ok.textContent=email;}
-        document.body.removeChild(ta);
-      }
-    });
-  })();
-</script>
-<a class="whatsapp-float" href="https://wa.me/5562992509324?text=Ol%C3%A1%21%20Quero%20conhecer%20os%20sistemas%20da%20Prisma%20Sistemas." target="_blank" rel="noopener" aria-label="Falar com a Prisma Sistemas no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg><span>WhatsApp</span></a></body>
+</body>
 </html>
