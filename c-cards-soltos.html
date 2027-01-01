@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20479%20430%22%20role%3D%22img%22%20aria-label%3D%22Prisma%20Sistemas%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-esquerda%22%20x1%3D%2218%22%20y1%3D%22408%22%20x2%3D%22231%22%20y2%3D%2218%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f8fc9%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%236fa8d8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239cc4e8%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-clara%22%20x1%3D%22231%22%20y1%3D%2218%22%20x2%3D%22338%22%20y2%3D%22292%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d3e7f8%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23a9cdec%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2382b6e3%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-escura%22%20x1%3D%22172%22%20y1%3D%22296%22%20x2%3D%22461%22%20y2%3D%22408%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231776c4%22%2F%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%230d5da6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23083767%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-base%22%20x1%3D%22112%22%20y1%3D%22408%22%20x2%3D%22461%22%20y2%3D%22408%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23216cae%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%233f86c2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2379aed9%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-esquerda%29%22%20d%3D%22M231%2018%2018%20408h94l39-116Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-clara%29%22%20d%3D%22M231%2018l107%20170-187%20104Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-base%29%22%20d%3D%22m112%20408%20112-70%20237%2070Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-escura%29%22%20d%3D%22m172%20296%20166-108%20123%20220-237-70Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%238dbbe4%22%20fill-opacity%3D%22.42%22%20d%3D%22M18%20408l121-78-27%2078Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23e8f4ff%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%20d%3D%22M231%2018%2018%20408h443L338%20188%20231%2018M231%2018%20151%20292m187-104L172%20296l52%2042-112%2070%22%2F%3E%0A%3C%2Fsvg%3E">
+<title>Prisma Sistemas — Software simples</title>
+<meta name="description" content="Aplicativos simples da Prisma Sistemas: Prisma PDF, Meu Dinheiro, Prisma Tradutor e Prisma Saúde.">
+<style>
+:root{
+  --fundo:#0B1424; --fundo2:#0E1B31; --card:#12233D; --card2:#152A49;
+  --borda:#22395E; --texto:#EDF2F9; --suave:#A9BCD4; --fraco:#7E93B1;
+  --azul:#4C8DDE; --petroleo:#2AA5BC; --verde:#35C48D; --laranja:#E8A13D; --roxo:#9B7EDE; --rosa:#E26D8D;
+  --largura:1840px;
+  --respiro:clamp(20px,3.5vw,72px);
+  --secao:clamp(56px,7vw,112px);
+  --raio:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--largura),100% - var(--respiro)*2);margin-inline:auto}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:10;background:rgba(11,20,36,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--borda)}
+.topo .wrap{display:flex;align-items:center;gap:clamp(16px,3vw,40px);min-height:68px}
+.marca{display:flex;align-items:center;gap:12px;margin-right:auto}
+.marca svg,.marca img{flex:none}
+.marca img{display:block;object-fit:contain}
+.marca b{font-size:17px;font-weight:700;letter-spacing:-.01em;display:block;line-height:1.15}
+.marca small{font-size:10px;font-weight:600;letter-spacing:.18em;color:var(--petroleo)}
+nav{display:flex;gap:clamp(14px,2.4vw,34px);font-size:14px;font-weight:500;color:var(--suave)}
+nav a:hover{color:var(--texto)}
+.botao{display:inline-flex;align-items:center;gap:8px;background:var(--azul);color:#fff;font-weight:600;font-size:14px;padding:11px 20px;border-radius:12px;border:1px solid transparent;white-space:nowrap}
+.botao:hover{background:#3D7CCB}
+.botao.claro{background:transparent;border-color:var(--borda);color:var(--texto)}
+.botao.claro:hover{border-color:var(--azul)}
+
+/* abertura */
+.abertura{background:radial-gradient(900px 480px at 82% -10%,rgba(42,165,188,.22),transparent 60%),radial-gradient(800px 460px at 8% 0%,rgba(76,141,222,.20),transparent 60%),linear-gradient(180deg,var(--fundo2),var(--fundo));border-bottom:1px solid var(--borda)}
+.abertura .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,80px);align-items:center;padding-block:var(--secao)}
+.selo{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--suave);border:1px solid var(--borda);border-radius:999px;padding:7px 14px;margin-bottom:26px}
+.selo i{width:7px;height:7px;border-radius:50%;background:var(--verde)}
+h1{font-size:clamp(38px,4.6vw,68px);line-height:1.06;font-weight:800;letter-spacing:-.025em}
+h1 .azul{color:var(--azul)} h1 .petroleo{color:var(--petroleo)}
+.abertura p{color:var(--suave);font-size:clamp(15px,1.25vw,18px);max-width:34em;margin-top:22px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.numeros{display:flex;gap:clamp(28px,4vw,56px);margin-top:44px;padding-top:28px;border-top:1px solid var(--borda)}
+.numeros b{font-size:clamp(20px,1.8vw,26px);font-weight:800;display:block}
+.numeros span{font-size:12.5px;color:var(--fraco)}
+
+/* painel de aplicativos da abertura */
+.painel{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--borda);border-radius:22px;padding:clamp(20px,2.4vw,32px);display:grid;gap:14px}
+.painel h2{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--fraco);text-transform:uppercase}
+.mini{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.03);border:1px solid var(--borda);border-radius:14px;padding:14px 16px}
+.mini .ic{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.05)}
+.mini b{font-size:15px;display:block;line-height:1.25}
+.mini span{font-size:12.5px;color:var(--fraco)}
+.mini em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:var(--suave);border:1px solid var(--borda);padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+/* seções */
+section{padding-block:var(--secao)}
+.cabeca{max-width:44em;margin-bottom:clamp(32px,4vw,52px)}
+.cabeca small{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--petroleo);text-transform:uppercase}
+.cabeca h2{font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-.02em;margin-top:10px}
+.cabeca p{color:var(--suave);margin-top:12px;font-size:16px}
+
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,28px)}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:clamp(22px,2.2vw,32px);display:flex;flex-direction:column;gap:14px}
+.card .ic{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.05)}
+.card h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.card p{color:var(--suave);font-size:14.5px;flex:1}
+.card ul{list-style:none;display:grid;gap:8px;font-size:13.5px;color:var(--suave)}
+.card li{display:flex;gap:9px;align-items:flex-start}
+.card li svg{flex:none;margin-top:2px}
+.rodape-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:16px;border-top:1px solid var(--borda);font-size:12.5px;color:var(--fraco)}
+.rodape-card b{color:var(--suave);font-weight:700}
+
+/* jeito prisma */
+.jeito{background:var(--fundo2);border-block:1px solid var(--borda)}
+.jeito .grade{grid-template-columns:repeat(3,1fr)}
+.jeito .card{background:transparent}
+
+/* contato */
+.contato .wrap{display:block}
+.contato h2{font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-.02em}
+.contato p{color:var(--suave);margin-top:14px;max-width:36em}
+.contato .painel{font-size:15px;color:var(--suave)}
+.contato .painel b{color:var(--texto)}
+.contato .whatsapp{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 20px;border-radius:14px;background:#128C4B;color:#fff;font-weight:700;font-size:15px;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px rgba(18,140,75,.28)}
+.contato .whatsapp:hover{background:#0E7A40}
+.contato .whatsapp small{display:block;font-size:12px;font-weight:600;opacity:.88}
+
+footer{border-top:1px solid var(--borda);padding-block:34px;color:var(--fraco);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center}
+footer .marca b{font-size:15px}
+footer span{margin-left:auto}
+
+@media(max-width:1100px){
+  .grade{grid-template-columns:repeat(2,1fr)}
+  .jeito .grade{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:860px){
+  nav{display:none}
+  .abertura .wrap,.contato .wrap{grid-template-columns:1fr}
+  .jeito .grade{grid-template-columns:1fr}
+  .numeros{flex-wrap:wrap}
+}
+@media(max-width:560px){
+  .grade{grid-template-columns:1fr}
+  .topo .botao{display:none}
+  .acoes .botao{flex:1;justify-content:center}
+  footer span{margin-left:0}
+}
+
+/* ===== EXEMPLO: bordas modernas (estrutura e conteúdo iguais ao site postado) ===== */
+:root{--borda:rgba(120,170,230,.28)}
+.topo{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(76,141,222,.55),rgba(42,165,188,.55),transparent) 1}
+.abertura,.jeito{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(76,141,222,.45),rgba(155,126,222,.4),transparent) 1}
+.jeito{border-top:1px solid transparent}
+footer,.numeros,.rodape-card{border-top:1px solid transparent;border-image:linear-gradient(90deg,rgba(76,141,222,.5),rgba(42,165,188,.35),transparent) 1}
+.painel{border:1px solid transparent;border-radius:26px;background:linear-gradient(160deg,var(--card2),var(--card)) padding-box,linear-gradient(140deg,rgba(76,141,222,.85),rgba(42,165,188,.55) 45%,rgba(155,126,222,.65)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 24px 50px rgba(0,0,0,.35)}
+.mini{border:1px solid transparent;border-radius:16px;background:linear-gradient(#172E50,#172E50) padding-box,linear-gradient(140deg,rgba(120,170,230,.55),rgba(42,165,188,.3)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.card{border:1px solid transparent;border-radius:22px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(160deg,rgba(120,170,230,.6),rgba(42,165,188,.28) 55%,rgba(155,126,222,.45)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 16px 36px rgba(0,0,0,.28);transition:box-shadow .2s}
+.card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(42,165,188,.35),0 20px 44px rgba(0,0,0,.35)}
+.jeito .card{background:linear-gradient(var(--fundo2),var(--fundo2)) padding-box,linear-gradient(160deg,rgba(120,170,230,.5),rgba(42,165,188,.25)) border-box}
+.mini .ic,.card .ic{border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.selo{border:1px solid transparent;background:linear-gradient(#101F38,#101F38) padding-box,linear-gradient(90deg,rgba(76,141,222,.7),rgba(42,165,188,.7)) border-box}
+.mini em{border:1px solid transparent;background:linear-gradient(#12233D,#12233D) padding-box,linear-gradient(90deg,rgba(76,141,222,.65),rgba(42,165,188,.65)) border-box}
+.botao{border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(76,141,222,.28)}
+.botao.claro{border:1px solid transparent;background:linear-gradient(#0C1729,#0C1729) padding-box,linear-gradient(90deg,rgba(120,170,230,.65),rgba(42,165,188,.65)) border-box;box-shadow:none}
+
+/* triângulo Prisma reconstruído em vetor limpo + painel de números */
+.triangulo-original{display:grid;justify-items:center;gap:10px}
+.triangulo-original img{width:min(470px,100%);height:auto;display:block;border:none;background:transparent;box-shadow:none;filter:drop-shadow(0 0 26px rgba(42,165,188,.38)) drop-shadow(0 24px 55px rgba(0,0,0,.35))}
+.abertura .numeros{width:min(560px,100%);justify-content:space-between;gap:24px;margin-top:0;padding:20px 24px;border:1px solid transparent;border-radius:20px;background:linear-gradient(160deg,rgba(18,35,61,.88),rgba(12,23,41,.88)) padding-box,linear-gradient(120deg,rgba(76,141,222,.75),rgba(42,165,188,.55),rgba(155,126,222,.55)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 44px rgba(0,0,0,.28)}
+.marca img{border:none;background:transparent;box-shadow:none}
+@media(max-width:860px){.triangulo-original img{width:min(380px,92%)}}
+@media(max-width:560px){.triangulo-original img{width:min(320px,88%)}.abertura .numeros{gap:16px;padding:18px}.abertura .numeros b{font-size:18px}}
+
+/* ícones Lucide no menu direito — tema escuro */
+nav a{display:inline-flex;align-items:center;gap:7px}
+nav a svg{flex:none;color:var(--petroleo)}
+nav a:hover svg{color:var(--azul)}
+@media(max-width:860px){
+  nav{display:flex;gap:18px}
+  nav a span{display:none}
+  nav a svg{width:19px;height:19px}
+}
+@media(max-width:560px){nav{gap:13px}.topo .wrap{gap:12px}.marca{gap:8px}.marca img{width:34px;height:34px}.marca b{font-size:15px;white-space:nowrap}.marca small{font-size:8px;letter-spacing:.12em;white-space:nowrap}nav a svg{width:18px;height:18px}}
+
+/* ===== OPCOES CONTATO (previa) ===== */
+.contato .whatsapp{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;background:#128C4B;color:#fff;font-weight:700;font-size:16px;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px rgba(18,140,75,.28);text-decoration:none}
+.contato .whatsapp:hover{background:#0E7A40}
+
+.contato-faixa{border-block:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(76,141,222,.6),rgba(42,165,188,.6),rgba(112,87,170,.6),transparent) 1;background:linear-gradient(90deg,rgba(38,59,85,.0),rgba(38,59,85,.55) 30%,rgba(22,132,154,.28) 55%,rgba(38,59,85,.55) 75%,rgba(38,59,85,0));padding-block:56px}
+.contato-faixa .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.contato-faixa h2{font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-.02em}
+.contato-faixa p{color:var(--suave);margin-top:10px;max-width:34em}
+@media(max-width:860px){.contato-faixa .wrap{flex-direction:column;align-items:flex-start}}
+
+/* ===== OTIMIZAÇÃO CELULAR (POCO e telas pequenas) — desktop intacto ===== */
+@media(max-width:640px){
+  html,body{overflow-x:hidden}
+  img{max-width:100%}
+  section[id],article[id]{scroll-margin-top:14px}
+  .wrap{width:calc(100% - 40px)}
+
+  /* menu: marca em cima, itens com ícone + nome embaixo, alvo de toque grande */
+  .topo{position:static}
+  .topo .wrap{flex-wrap:wrap;gap:0;min-height:0;padding-top:14px}
+  .marca{gap:10px}
+  .marca img{width:38px;height:38px}
+  .marca b{font-size:17px}
+  .marca small{font-size:9px;letter-spacing:.16em}
+  nav{order:2;width:100%;display:flex;justify-content:space-between;gap:2px;margin-top:12px;padding:8px 0 10px;border-top:1px solid rgba(120,170,230,.16)}
+  nav a{flex:1;flex-direction:column;gap:4px;min-height:48px;justify-content:center;padding:6px 2px;border-radius:12px;font-size:10.5px;font-weight:600;line-height:1.1;text-align:center}
+  nav a span{display:block}
+  nav a svg{width:20px;height:20px}
+  nav a:active{background:rgba(76,141,222,.16);color:var(--texto)}
+
+  /* abertura: título legível sem empurrar o resto */
+  .abertura .wrap{padding-block:38px 42px;gap:30px}
+  .selo{margin-bottom:18px;font-size:10.5px;padding:6px 12px}
+  h1{font-size:37px;line-height:1.08}
+  .abertura p{font-size:15.5px;margin-top:16px}
+  .acoes{margin-top:24px;gap:10px}
+  .acoes .botao{flex:1 1 100%;justify-content:center;min-height:52px;padding:14px 18px;font-size:15px}
+
+  /* triângulo menor + números em 3 colunas iguais, sem quebra torta */
+  .triangulo-original{gap:18px}
+  .triangulo-original img{width:min(262px,74%)}
+  .abertura .numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 14px;text-align:left}
+  .abertura .numeros b{font-size:15.5px;line-height:1.25}
+  .abertura .numeros span{font-size:11px;line-height:1.35;display:block;margin-top:3px}
+
+  /* seções e cards mais compactos, página menos comprida */
+  section{padding-block:46px}
+  .cabeca{margin-bottom:28px}
+  .cabeca h2{font-size:28px;line-height:1.15}
+  .cabeca p{font-size:15px;margin-top:10px}
+  .grade{gap:14px}
+  .card{padding:20px;gap:11px;border-radius:20px}
+  .card .ic{width:46px;height:46px;border-radius:13px}
+  .card h3{font-size:18px}
+  .card p{font-size:14.5px}
+  .card ul{gap:7px;font-size:13.5px}
+  .rodape-card{padding-top:13px}
+
+  /* contato faixa: botão WhatsApp inteiro, fácil de tocar */
+  .contato-faixa{padding-block:46px}
+  .contato-faixa .wrap{flex-direction:column;align-items:stretch;gap:20px}
+  .contato-faixa h2{font-size:28px;line-height:1.15}
+  .contato-faixa p{font-size:15px;margin-top:10px}
+  .contato .whatsapp{width:100%;justify-content:center;min-height:56px;padding:16px 20px;font-size:16px;border-radius:15px}
+
+  /* rodapé alinhado, sem texto cortado */
+  footer{padding-block:28px 32px}
+  footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}
+  footer .marca img{width:32px;height:32px}
+  footer span{margin-left:0;line-height:1.5}
+}
+
+/* celular deitado (POCO 873×393): abertura em duas colunas, sem rolar tanto */
+@media(max-width:900px) and (max-height:500px){
+  .topo{position:static}
+  .abertura .wrap{grid-template-columns:1.15fr .85fr;gap:32px;padding-block:34px}
+  h1{font-size:34px}
+  .triangulo-original img{width:min(230px,80%)}
+  .abertura .numeros{padding:14px}
+  section{padding-block:42px}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Prisma Sistemas">
+      <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20479%20430%22%20role%3D%22img%22%20aria-label%3D%22Prisma%20Sistemas%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-esquerda%22%20x1%3D%2218%22%20y1%3D%22408%22%20x2%3D%22231%22%20y2%3D%2218%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f8fc9%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%236fa8d8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239cc4e8%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-clara%22%20x1%3D%22231%22%20y1%3D%2218%22%20x2%3D%22338%22%20y2%3D%22292%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d3e7f8%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23a9cdec%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2382b6e3%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-escura%22%20x1%3D%22172%22%20y1%3D%22296%22%20x2%3D%22461%22%20y2%3D%22408%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231776c4%22%2F%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%230d5da6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23083767%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-base%22%20x1%3D%22112%22%20y1%3D%22408%22%20x2%3D%22461%22%20y2%3D%22408%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23216cae%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%233f86c2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2379aed9%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-esquerda%29%22%20d%3D%22M231%2018%2018%20408h94l39-116Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-clara%29%22%20d%3D%22M231%2018l107%20170-187%20104Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-base%29%22%20d%3D%22m112%20408%20112-70%20237%2070Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-escura%29%22%20d%3D%22m172%20296%20166-108%20123%20220-237-70Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%238dbbe4%22%20fill-opacity%3D%22.42%22%20d%3D%22M18%20408l121-78-27%2078Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23e8f4ff%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%20d%3D%22M231%2018%2018%20408h443L338%20188%20231%2018M231%2018%20151%20292m187-104L172%20296l52%2042-112%2070%22%2F%3E%0A%3C%2Fsvg%3E" width="42" height="42" alt="Ícone original Prisma Sistemas">
+      <span><b>Prisma Sistemas</b><small>SOFTWARE SIMPLES</small></span>
+    </a>
+    <nav>
+      <a href="#aplicativos" aria-label="Aplicativos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Aplicativos</span></a>
+      <a href="#desktop" aria-label="Desktop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><span>Desktop</span></a>
+      <a href="#celular" aria-label="Celular"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><span>Celular</span></a>
+      <a href="#jeito" aria-label="Jeito Prisma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 3v17"/><path d="m12 12-4.5 8"/><path d="m12 12 4.5 8"/></svg><span>Jeito Prisma</span></a>
+      <a href="#contato" aria-label="Contato"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Contato</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="abertura">
+    <div class="wrap">
+      <div>
+        <span class="selo"><i></i>APLICATIVOS PARA O DIA A DIA</span>
+        <h1>Tecnologia simples para o <span class="azul">trabalho</span> de <span class="petroleo">todo dia.</span></h1>
+        <p>Quatro aplicativos diretos, sem complicação: um para PDF no computador e três para o celular. Feitos para abrir, usar e resolver.</p>
+        <div class="acoes">
+          <a class="botao" href="#aplicativos">Conhecer os aplicativos
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="botao claro" href="#jeito">Jeito Prisma</a>
+        </div>
+      </div>
+      <div class="triangulo-original">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20479%20430%22%20role%3D%22img%22%20aria-label%3D%22Prisma%20Sistemas%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-esquerda%22%20x1%3D%2218%22%20y1%3D%22408%22%20x2%3D%22231%22%20y2%3D%2218%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f8fc9%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%236fa8d8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239cc4e8%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-clara%22%20x1%3D%22231%22%20y1%3D%2218%22%20x2%3D%22338%22%20y2%3D%22292%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d3e7f8%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23a9cdec%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2382b6e3%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-escura%22%20x1%3D%22172%22%20y1%3D%22296%22%20x2%3D%22461%22%20y2%3D%22408%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231776c4%22%2F%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%230d5da6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23083767%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-base%22%20x1%3D%22112%22%20y1%3D%22408%22%20x2%3D%22461%22%20y2%3D%22408%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23216cae%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%233f86c2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2379aed9%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-esquerda%29%22%20d%3D%22M231%2018%2018%20408h94l39-116Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-clara%29%22%20d%3D%22M231%2018l107%20170-187%20104Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-base%29%22%20d%3D%22m112%20408%20112-70%20237%2070Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-escura%29%22%20d%3D%22m172%20296%20166-108%20123%20220-237-70Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%238dbbe4%22%20fill-opacity%3D%22.42%22%20d%3D%22M18%20408l121-78-27%2078Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23e8f4ff%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%20d%3D%22M231%2018%2018%20408h443L338%20188%20231%2018M231%2018%20151%20292m187-104L172%20296l52%2042-112%2070%22%2F%3E%0A%3C%2Fsvg%3E" width="479" height="430" alt="">
+        <div class="numeros">
+        <div><b>4 aplicativos</b><span>na família Prisma</span></div>
+        <div><b>PC + celular</b><span>um padrão só, em tudo</span></div>
+        <div><b>Simples</b><span>sem custo para começar</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="aplicativos">
+    <div class="wrap">
+      <div class="cabeca">
+        <small>Aplicativos</small>
+        <h2>Quatro aplicativos, um padrão só.</h2>
+        <p>Cada um resolve uma coisa bem feita, com a mesma cara, os mesmos ícones e o mesmo cuidado em qualquer tela.</p>
+      </div>
+      <div class="grade">
+        <article class="card" id="desktop">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E26D8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 15h6M9 18h4"/></svg></span>
+          <h3>Prisma PDF</h3>
+          <p>Para cuidar dos seus PDFs no computador sem programa pesado e sem complicação.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Leve, roda em computador fraco</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Gratuito, código aberto</li>
+          </ul>
+          <div class="rodape-card"><b>Desktop</b><span>v1.0</span></div>
+        </article>
+        <article class="card" id="celular">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <h3>Meu Dinheiro</h3>
+          <p>Controle do seu dinheiro no celular, direto ao ponto: entra, sai e sobra.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Backup no seu Drive</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PIN e biometria</li>
+          </ul>
+          <div class="rodape-card"><b>Celular</b><span>v1.0</span></div>
+        </article>
+        <article class="card">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4C8DDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></span>
+          <h3>Prisma Tradutor</h3>
+          <p>Tradução por voz, texto e foto para conversar sem travar, em vários idiomas.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Conversa dividida na tela</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Frases que funcionam offline</li>
+          </ul>
+          <div class="rodape-card"><b>Celular</b><span>v1.2</span></div>
+        </article>
+        <article class="card">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2AA5BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-3 3 6 1.5-3h4"/></svg></span>
+          <h3>Prisma Saúde</h3>
+          <p>Seus cuidados de saúde organizados no celular, simples de acompanhar.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Registro rápido do dia a dia</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tema claro e escuro</li>
+          </ul>
+          <div class="rodape-card"><b>Celular</b><span>v1.1</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="jeito" id="jeito">
+    <div class="wrap">
+      <div class="cabeca">
+        <small>Jeito Prisma</small>
+        <h2>Simples de verdade.</h2>
+        <p>Sem tela cheia de botão, sem texto difícil e sem cansar a vista. Se não ajuda, não entra.</p>
+      </div>
+      <div class="grade">
+        <article class="card">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2AA5BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+          <h3>Rápido de aprender</h3>
+          <p>Quem nunca usou entende na primeira abertura. Pouco na tela, o importante na frente.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4C8DDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="10" rx="2"/><rect x="16" y="11" width="5" height="9" rx="1.5"/><path d="M7 18h6"/></svg></span>
+          <h3>Computador e celular</h3>
+          <p>A mesma cara em qualquer tela, do celular pequeno ao monitor grande, sem sobrar vazio.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#35C48D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Sem pegadinha</h3>
+          <p>Aplicativo necessário, não só interessante. O que é gratuito continua gratuito.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato contato-faixa" id="contato">
+    <div class="wrap">
+      <div>
+        <h2>Quer conhecer ou pedir ajuda?</h2>
+        <p>Fala com a Prisma Sistemas. A gente mostra o aplicativo funcionando e ajuda a começar, sem compromisso.</p>
+      </div>
+      <a class="whatsapp" href="https://wa.me/5562992509324" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Conversar no WhatsApp</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="marca" href="#inicio">
+      <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20479%20430%22%20role%3D%22img%22%20aria-label%3D%22Prisma%20Sistemas%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-esquerda%22%20x1%3D%2218%22%20y1%3D%22408%22%20x2%3D%22231%22%20y2%3D%2218%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f8fc9%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%236fa8d8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239cc4e8%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-clara%22%20x1%3D%22231%22%20y1%3D%2218%22%20x2%3D%22338%22%20y2%3D%22292%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d3e7f8%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23a9cdec%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2382b6e3%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-escura%22%20x1%3D%22172%22%20y1%3D%22296%22%20x2%3D%22461%22%20y2%3D%22408%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231776c4%22%2F%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%230d5da6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23083767%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-base%22%20x1%3D%22112%22%20y1%3D%22408%22%20x2%3D%22461%22%20y2%3D%22408%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23216cae%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%233f86c2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2379aed9%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-esquerda%29%22%20d%3D%22M231%2018%2018%20408h94l39-116Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-clara%29%22%20d%3D%22M231%2018l107%20170-187%20104Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-base%29%22%20d%3D%22m112%20408%20112-70%20237%2070Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22url%28%23face-escura%29%22%20d%3D%22m172%20296%20166-108%20123%20220-237-70Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%238dbbe4%22%20fill-opacity%3D%22.42%22%20d%3D%22M18%20408l121-78-27%2078Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23e8f4ff%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%20d%3D%22M231%2018%2018%20408h443L338%20188%20231%2018M231%2018%20151%20292m187-104L172%20296l52%2042-112%2070%22%2F%3E%0A%3C%2Fsvg%3E" width="34" height="34" alt="Ícone original Prisma Sistemas">
+      <span><b>Prisma Sistemas</b></span>
+    </a>
+    <span>Software simples · Prisma PDF, Meu Dinheiro, Prisma Tradutor e Prisma Saúde</span>
+    <span style="margin-left:0;flex-basis:100%">© 2027 Prisma Sistemas. Todos os direitos reservados.</span>
+  </div>
+</footer>
+
+</body>
+</html>
